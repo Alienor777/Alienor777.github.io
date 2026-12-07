@@ -1,0 +1,210 @@
+{
+  "agency": {
+    "name": "Web Revolution",
+    "tagline": "Instant Project Estimator — illustrative mock-up for Web Revolution",
+    "country": "NZ",
+    "currency": "NZD",
+    "currencySymbol": "NZ$",
+    "language": "en"
+  },
+  "rangeSpreadPercent": 10,
+  "roundingStep": 50,
+  "projectTypes": [
+    {
+      "id": "website-design",
+      "name": "Website Design",
+      "shortDescription": "Responsive business website designed for clarity, mobile speed, and conversions.",
+      "billingModel": "one-off",
+      "billingLabel": "one-off project",
+      "basePrice": 3350,
+      "scopeLabel": "What scope fits your website design needs?",
+      "scopeHelp": "Select the tier closest to the scale and complexity of your brief.",
+      "scopes": [
+        {
+          "id": "essential",
+          "label": "Essential scope",
+          "description": "Focused deliverables covering core project requirements",
+          "price": 0
+        },
+        {
+          "id": "standard",
+          "label": "Standard scope",
+          "description": "Balanced scope suited to most growing business briefs",
+          "price": 2850
+        },
+        {
+          "id": "comprehensive",
+          "label": "Comprehensive scope",
+          "description": "Expanded deliverables, custom requirements, and deeper strategic support",
+          "price": 5700
+        }
+      ]
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce",
+      "shortDescription": "Online storefront with product management, shipping configuration, and secure checkout.",
+      "billingModel": "one-off",
+      "billingLabel": "one-off project",
+      "basePrice": 5600,
+      "scopeLabel": "What scope fits your e-commerce needs?",
+      "scopeHelp": "Select the tier closest to the scale and complexity of your brief.",
+      "scopes": [
+        {
+          "id": "essential",
+          "label": "Essential scope",
+          "description": "Focused deliverables covering core project requirements",
+          "price": 0
+        },
+        {
+          "id": "standard",
+          "label": "Standard scope",
+          "description": "Balanced scope suited to most growing business briefs",
+          "price": 4450
+        },
+        {
+          "id": "comprehensive",
+          "label": "Comprehensive scope",
+          "description": "Expanded deliverables, custom requirements, and deeper strategic support",
+          "price": 8900
+        }
+      ]
+    },
+    {
+      "id": "seo",
+      "name": "SEO",
+      "shortDescription": "Technical audit, on-page improvements, and ongoing organic search optimisation.",
+      "billingModel": "monthly",
+      "billingLabel": "per month",
+      "basePrice": 900,
+      "scopeLabel": "What scope fits your seo needs?",
+      "scopeHelp": "Select the tier closest to the scale and complexity of your brief.",
+      "scopes": [
+        {
+          "id": "essential",
+          "label": "Essential scope",
+          "description": "Focused deliverables covering core project requirements",
+          "price": 0
+        },
+        {
+          "id": "standard",
+          "label": "Standard scope",
+          "description": "Balanced scope suited to most growing business briefs",
+          "price": 800
+        },
+        {
+          "id": "comprehensive",
+          "label": "Comprehensive scope",
+          "description": "Expanded deliverables, custom requirements, and deeper strategic support",
+          "price": 1600
+        }
+      ]
+    },
+    {
+      "id": "hosting",
+      "name": "Hosting",
+      "shortDescription": "Managed website hosting with automated backups, security updates, and monitoring.",
+      "billingModel": "monthly",
+      "billingLabel": "per month",
+      "basePrice": 200,
+      "scopeLabel": "What scope fits your hosting needs?",
+      "scopeHelp": "Select the tier closest to the scale and complexity of your brief.",
+      "scopes": [
+        {
+          "id": "essential",
+          "label": "Essential scope",
+          "description": "Focused deliverables covering core project requirements",
+          "price": 0
+        },
+        {
+          "id": "standard",
+          "label": "Standard scope",
+          "description": "Balanced scope suited to most growing business briefs",
+          "price": 150
+        },
+        {
+          "id": "comprehensive",
+          "label": "Comprehensive scope",
+          "description": "Expanded deliverables, custom requirements, and deeper strategic support",
+          "price": 300
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "analytics-tracking",
+      "label": "Analytics & conversion tracking",
+      "description": "Event tracking, goal configuration, and reporting dashboard setup",
+      "price": 450,
+      "appliesTo": [
+        "website-design",
+        "ecommerce",
+        "seo",
+        "hosting"
+      ]
+    },
+    {
+      "id": "discovery-workshop",
+      "label": "Strategy & discovery workshop",
+      "description": "Structured kickoff workshop to align goals, audience, and deliverables",
+      "price": 700,
+      "appliesTo": [
+        "website-design",
+        "ecommerce",
+        "seo",
+        "hosting"
+      ]
+    },
+    {
+      "id": "copywriting-support",
+      "label": "Copywriting & messaging polish",
+      "description": "Clear, conversion-focused copy refined for your key pages",
+      "price": 850,
+      "appliesTo": [
+        "website-design",
+        "ecommerce"
+      ]
+    },
+    {
+      "id": "handover-training",
+      "label": "Team handover & documentation",
+      "description": "Walkthrough session and practical editor documentation",
+      "price": 400,
+      "appliesTo": [
+        "website-design",
+        "ecommerce"
+      ]
+    },
+    {
+      "id": "monthly-reporting-call",
+      "label": "Monthly strategy & review call",
+      "description": "Dedicated monthly review with prioritised next-step recommendations",
+      "price": 300,
+      "appliesTo": [
+        "seo",
+        "hosting"
+      ]
+    }
+  ],
+  "timelines": [
+    {
+      "id": "standard",
+      "label": "Standard timeline",
+      "description": "Normal agency scheduling for design, build, or campaign kickoff",
+      "multiplier": 1
+    },
+    {
+      "id": "fast-track",
+      "label": "Fast-track (+15%)",
+      "description": "Prioritised slot to launch roughly 30% sooner",
+      "multiplier": 1.15
+    },
+    {
+      "id": "rush",
+      "label": "Urgent / Rush (+30%)",
+      "description": "Dedicated sprint capacity for tight launch deadlines",
+      "multiplier": 1.3
+    }
+  ]
+}
