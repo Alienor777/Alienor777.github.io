@@ -1,0 +1,209 @@
+{
+  "agency": {
+    "name": "iSonic",
+    "tagline": "Instant Project Estimator — illustrative mock-up for iSonic",
+    "country": "AU",
+    "currency": "AUD",
+    "currencySymbol": "A$",
+    "language": "en"
+  },
+  "rangeSpreadPercent": 10,
+  "roundingStep": 50,
+  "projectTypes": [
+    {
+      "id": "website-design-for-trades",
+      "name": "Website Design for Trades & Service Businesses",
+      "shortDescription": "Mobile-friendly website built for trades and local service businesses to capture quote enquiries.",
+      "billingModel": "one-off",
+      "billingLabel": "one-off project",
+      "basePrice": 2800,
+      "scopeLabel": "What scope fits your website design for trades & service businesses needs?",
+      "scopeHelp": "Select the tier closest to the scale and complexity of your brief.",
+      "scopes": [
+        {
+          "id": "essential",
+          "label": "Essential scope",
+          "description": "Focused deliverables covering core project requirements",
+          "price": 0
+        },
+        {
+          "id": "standard",
+          "label": "Standard scope",
+          "description": "Balanced scope suited to most growing business briefs",
+          "price": 2450
+        },
+        {
+          "id": "comprehensive",
+          "label": "Comprehensive scope",
+          "description": "Expanded deliverables, custom requirements, and deeper strategic support",
+          "price": 4900
+        }
+      ]
+    },
+    {
+      "id": "local-seo",
+      "name": "Local SEO",
+      "shortDescription": "Local search visibility, service-area pages, and Google Business Profile optimisation.",
+      "billingModel": "monthly",
+      "billingLabel": "per month",
+      "basePrice": 800,
+      "scopeLabel": "What scope fits your local seo needs?",
+      "scopeHelp": "Select the tier closest to the scale and complexity of your brief.",
+      "scopes": [
+        {
+          "id": "essential",
+          "label": "Essential scope",
+          "description": "Focused deliverables covering core project requirements",
+          "price": 0
+        },
+        {
+          "id": "standard",
+          "label": "Standard scope",
+          "description": "Balanced scope suited to most growing business briefs",
+          "price": 700
+        },
+        {
+          "id": "comprehensive",
+          "label": "Comprehensive scope",
+          "description": "Expanded deliverables, custom requirements, and deeper strategic support",
+          "price": 1350
+        }
+      ]
+    },
+    {
+      "id": "google-ads-management",
+      "name": "Google Ads Management",
+      "shortDescription": "Targeted search campaign setup, bidding management, call and lead tracking, and monthly reporting.",
+      "billingModel": "monthly",
+      "billingLabel": "per month (management fee)",
+      "basePrice": 800,
+      "scopeLabel": "What scope fits your google ads management needs?",
+      "scopeHelp": "Select the tier closest to the scale and complexity of your brief.",
+      "scopes": [
+        {
+          "id": "essential",
+          "label": "Essential scope",
+          "description": "Focused deliverables covering core project requirements",
+          "price": 0
+        },
+        {
+          "id": "standard",
+          "label": "Standard scope",
+          "description": "Balanced scope suited to most growing business briefs",
+          "price": 750
+        },
+        {
+          "id": "comprehensive",
+          "label": "Comprehensive scope",
+          "description": "Expanded deliverables, custom requirements, and deeper strategic support",
+          "price": 1450
+        }
+      ]
+    },
+    {
+      "id": "website-hosting-support",
+      "name": "Website Hosting & Support",
+      "shortDescription": "Managed website hosting, automated backups, software updates, and ongoing technical support.",
+      "billingModel": "monthly",
+      "billingLabel": "per month",
+      "basePrice": 200,
+      "scopeLabel": "What scope fits your website hosting & support needs?",
+      "scopeHelp": "Select the tier closest to the scale and complexity of your brief.",
+      "scopes": [
+        {
+          "id": "essential",
+          "label": "Essential scope",
+          "description": "Focused deliverables covering core project requirements",
+          "price": 0
+        },
+        {
+          "id": "standard",
+          "label": "Standard scope",
+          "description": "Balanced scope suited to most growing business briefs",
+          "price": 150
+        },
+        {
+          "id": "comprehensive",
+          "label": "Comprehensive scope",
+          "description": "Expanded deliverables, custom requirements, and deeper strategic support",
+          "price": 250
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "analytics-tracking",
+      "label": "Analytics & conversion tracking",
+      "description": "Event tracking, goal configuration, and reporting dashboard setup",
+      "price": 450,
+      "appliesTo": [
+        "website-design-for-trades",
+        "local-seo",
+        "google-ads-management",
+        "website-hosting-support"
+      ]
+    },
+    {
+      "id": "discovery-workshop",
+      "label": "Strategy & discovery workshop",
+      "description": "Structured kickoff workshop to align goals, audience, and deliverables",
+      "price": 700,
+      "appliesTo": [
+        "website-design-for-trades",
+        "local-seo",
+        "google-ads-management",
+        "website-hosting-support"
+      ]
+    },
+    {
+      "id": "copywriting-support",
+      "label": "Copywriting & messaging polish",
+      "description": "Clear, conversion-focused copy refined for your key pages",
+      "price": 850,
+      "appliesTo": [
+        "website-design-for-trades"
+      ]
+    },
+    {
+      "id": "handover-training",
+      "label": "Team handover & documentation",
+      "description": "Walkthrough session and practical editor documentation",
+      "price": 400,
+      "appliesTo": [
+        "website-design-for-trades"
+      ]
+    },
+    {
+      "id": "monthly-reporting-call",
+      "label": "Monthly strategy & review call",
+      "description": "Dedicated monthly review with prioritised next-step recommendations",
+      "price": 300,
+      "appliesTo": [
+        "local-seo",
+        "google-ads-management",
+        "website-hosting-support"
+      ]
+    }
+  ],
+  "timelines": [
+    {
+      "id": "standard",
+      "label": "Standard timeline",
+      "description": "Normal agency scheduling for design, build, or campaign kickoff",
+      "multiplier": 1
+    },
+    {
+      "id": "fast-track",
+      "label": "Fast-track (+15%)",
+      "description": "Prioritised slot to launch roughly 30% sooner",
+      "multiplier": 1.15
+    },
+    {
+      "id": "rush",
+      "label": "Urgent / Rush (+30%)",
+      "description": "Dedicated sprint capacity for tight launch deadlines",
+      "multiplier": 1.3
+    }
+  ]
+}
