@@ -1,0 +1,245 @@
+{
+  "agency": {
+    "name": "Martin Hopkins",
+    "tagline": "Instant Project Estimator — illustrative mock-up for Martin Hopkins",
+    "country": "GB",
+    "currency": "GBP",
+    "currencySymbol": "£",
+    "language": "en"
+  },
+  "rangeSpreadPercent": 10,
+  "roundingStep": 50,
+  "projectTypes": [
+    {
+      "id": "brand-identity",
+      "name": "Brand Identity",
+      "shortDescription": "Visual identity, logo system, colour palette, typography, and brand guidelines.",
+      "billingModel": "one-off",
+      "billingLabel": "one-off project",
+      "basePrice": 2250,
+      "scopeLabel": "What scope fits your brand identity needs?",
+      "scopeHelp": "Select the tier closest to the scale and complexity of your brief.",
+      "scopes": [
+        {
+          "id": "essential",
+          "label": "Essential scope",
+          "description": "Focused deliverables covering core project requirements",
+          "price": 0
+        },
+        {
+          "id": "standard",
+          "label": "Standard scope",
+          "description": "Balanced scope suited to most growing business briefs",
+          "price": 2300
+        },
+        {
+          "id": "comprehensive",
+          "label": "Comprehensive scope",
+          "description": "Expanded deliverables, custom requirements, and deeper strategic support",
+          "price": 4550
+        }
+      ]
+    },
+    {
+      "id": "website-design",
+      "name": "Website Design",
+      "shortDescription": "UX architecture, wireframes, and responsive interface design tailored to your brand.",
+      "billingModel": "one-off",
+      "billingLabel": "one-off project",
+      "basePrice": 2800,
+      "scopeLabel": "What scope fits your website design needs?",
+      "scopeHelp": "Select the tier closest to the scale and complexity of your brief.",
+      "scopes": [
+        {
+          "id": "essential",
+          "label": "Essential scope",
+          "description": "Focused deliverables covering core project requirements",
+          "price": 0
+        },
+        {
+          "id": "standard",
+          "label": "Standard scope",
+          "description": "Balanced scope suited to most growing business briefs",
+          "price": 2250
+        },
+        {
+          "id": "comprehensive",
+          "label": "Comprehensive scope",
+          "description": "Expanded deliverables, custom requirements, and deeper strategic support",
+          "price": 4450
+        }
+      ]
+    },
+    {
+      "id": "bespoke-web-development",
+      "name": "Bespoke Web Development",
+      "shortDescription": "Custom front-end and CMS build engineered for speed, accessibility, and maintainability.",
+      "billingModel": "one-off",
+      "billingLabel": "one-off project",
+      "basePrice": 4450,
+      "scopeLabel": "What scope fits your bespoke web development needs?",
+      "scopeHelp": "Select the tier closest to the scale and complexity of your brief.",
+      "scopes": [
+        {
+          "id": "essential",
+          "label": "Essential scope",
+          "description": "Focused deliverables covering core project requirements",
+          "price": 0
+        },
+        {
+          "id": "standard",
+          "label": "Standard scope",
+          "description": "Balanced scope suited to most growing business briefs",
+          "price": 4600
+        },
+        {
+          "id": "comprehensive",
+          "label": "Comprehensive scope",
+          "description": "Expanded deliverables, custom requirements, and deeper strategic support",
+          "price": 9150
+        }
+      ]
+    },
+    {
+      "id": "cms-training",
+      "name": "CMS Training",
+      "shortDescription": "Structured editor onboarding, documentation, and hands-on team workshops.",
+      "billingModel": "one-off",
+      "billingLabel": "one-off engagement",
+      "basePrice": 450,
+      "scopeLabel": "What scope fits your cms training needs?",
+      "scopeHelp": "Select the tier closest to the scale and complexity of your brief.",
+      "scopes": [
+        {
+          "id": "essential",
+          "label": "Essential scope",
+          "description": "Focused deliverables covering core project requirements",
+          "price": 0
+        },
+        {
+          "id": "standard",
+          "label": "Standard scope",
+          "description": "Balanced scope suited to most growing business briefs",
+          "price": 450
+        },
+        {
+          "id": "comprehensive",
+          "label": "Comprehensive scope",
+          "description": "Expanded deliverables, custom requirements, and deeper strategic support",
+          "price": 900
+        }
+      ]
+    },
+    {
+      "id": "hosting-support",
+      "name": "Hosting & Support",
+      "shortDescription": "Managed hosting, security updates, backups, and ongoing technical support.",
+      "billingModel": "monthly",
+      "billingLabel": "per month",
+      "basePrice": 200,
+      "scopeLabel": "What scope fits your hosting & support needs?",
+      "scopeHelp": "Select the tier closest to the scale and complexity of your brief.",
+      "scopes": [
+        {
+          "id": "essential",
+          "label": "Essential scope",
+          "description": "Focused deliverables covering core project requirements",
+          "price": 0
+        },
+        {
+          "id": "standard",
+          "label": "Standard scope",
+          "description": "Balanced scope suited to most growing business briefs",
+          "price": 150
+        },
+        {
+          "id": "comprehensive",
+          "label": "Comprehensive scope",
+          "description": "Expanded deliverables, custom requirements, and deeper strategic support",
+          "price": 300
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "analytics-tracking",
+      "label": "Analytics & conversion tracking",
+      "description": "Event tracking, goal configuration, and reporting dashboard setup",
+      "price": 300,
+      "appliesTo": [
+        "brand-identity",
+        "website-design",
+        "bespoke-web-development",
+        "cms-training",
+        "hosting-support"
+      ]
+    },
+    {
+      "id": "discovery-workshop",
+      "label": "Strategy & discovery workshop",
+      "description": "Structured kickoff workshop to align goals, audience, and deliverables",
+      "price": 450,
+      "appliesTo": [
+        "brand-identity",
+        "website-design",
+        "bespoke-web-development",
+        "cms-training",
+        "hosting-support"
+      ]
+    },
+    {
+      "id": "copywriting-support",
+      "label": "Copywriting & messaging polish",
+      "description": "Clear, conversion-focused copy refined for your key pages",
+      "price": 550,
+      "appliesTo": [
+        "brand-identity",
+        "website-design",
+        "bespoke-web-development",
+        "cms-training"
+      ]
+    },
+    {
+      "id": "handover-training",
+      "label": "Team handover & documentation",
+      "description": "Walkthrough session and practical editor documentation",
+      "price": 250,
+      "appliesTo": [
+        "brand-identity",
+        "website-design",
+        "bespoke-web-development",
+        "cms-training"
+      ]
+    },
+    {
+      "id": "monthly-reporting-call",
+      "label": "Monthly strategy & review call",
+      "description": "Dedicated monthly review with prioritised next-step recommendations",
+      "price": 200,
+      "appliesTo": [
+        "hosting-support"
+      ]
+    }
+  ],
+  "timelines": [
+    {
+      "id": "standard",
+      "label": "Standard timeline",
+      "description": "Normal agency scheduling for design, build, or campaign kickoff",
+      "multiplier": 1
+    },
+    {
+      "id": "fast-track",
+      "label": "Fast-track (+15%)",
+      "description": "Prioritised slot to launch roughly 30% sooner",
+      "multiplier": 1.15
+    },
+    {
+      "id": "rush",
+      "label": "Urgent / Rush (+30%)",
+      "description": "Dedicated sprint capacity for tight launch deadlines",
+      "multiplier": 1.3
+    }
+  ]
+}

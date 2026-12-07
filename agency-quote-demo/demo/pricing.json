@@ -1,0 +1,152 @@
+{
+  "agency": {
+    "name": "Northlane Studio",
+    "tagline": "Digital & Marketing Studio (Fictitious Demo)",
+    "currency": "GBP",
+    "currencySymbol": "£"
+  },
+  "rangeSpreadPercent": 10,
+  "roundingStep": 50,
+  "projectTypes": [
+    {
+      "id": "brochure",
+      "name": "Showcase Website",
+      "shortDescription": "Marketing site to present your brand, services, and capture leads.",
+      "billingModel": "one-off",
+      "billingLabel": "one-off project",
+      "basePrice": 1800,
+      "scopeLabel": "How many pages do you need?",
+      "scopeHelp": "Include your homepage, service pages, about, contact, and any key landing pages.",
+      "scopes": [
+        { "id": "pages-1-5", "label": "1–5 pages", "description": "Focused brochure site or campaign microsite", "price": 0 },
+        { "id": "pages-6-12", "label": "6–12 pages", "description": "Standard agency or B2B company website", "price": 900 },
+        { "id": "pages-13-25", "label": "13–25 pages", "description": "Multi-service site with case studies and resources", "price": 1900 },
+        { "id": "pages-25-plus", "label": "25+ pages", "description": "Large content architecture with custom templates", "price": 3200 }
+      ]
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce Store",
+      "shortDescription": "Online shop with product catalogue, checkout, and order workflows.",
+      "billingModel": "one-off",
+      "billingLabel": "one-off project",
+      "basePrice": 3200,
+      "scopeLabel": "What is the size of your catalogue & pages?",
+      "scopeHelp": "Choose the tier closest to your expected product count and page templates.",
+      "scopes": [
+        { "id": "shop-starter", "label": "Starter (up to 50 products / 10 pages)", "description": "Core storefront, cart, checkout, and payment setup", "price": 0 },
+        { "id": "shop-growth", "label": "Growth (50–250 products / 20 pages)", "description": "Advanced filtering, collections, and custom product layouts", "price": 1600 },
+        { "id": "shop-scale", "label": "Scale (250+ products / custom flows)", "description": "Complex variants, B2B/wholesale rules, or ERP handoff", "price": 3400 }
+      ]
+    },
+    {
+      "id": "seo",
+      "name": "SEO Retainer",
+      "shortDescription": "Technical audits, on-page optimisation, and organic search growth.",
+      "billingModel": "monthly",
+      "billingLabel": "per month",
+      "basePrice": 750,
+      "scopeLabel": "What is your current site size & target market?",
+      "scopeHelp": "Larger sites and competitive national markets require deeper monthly effort.",
+      "scopes": [
+        { "id": "seo-local", "label": "Local (up to 15 pages)", "description": "Local search, Google Business Profile, core on-page SEO", "price": 0 },
+        { "id": "seo-national", "label": "National (15–100 pages)", "description": "Technical SEO, keyword strategy, and monthly content briefs", "price": 450 },
+        { "id": "seo-growth", "label": "High-growth (100+ pages)", "description": "Full technical roadmap, link outreach, and weekly reporting", "price": 1050 }
+      ]
+    },
+    {
+      "id": "ads",
+      "name": "Paid Ads Management",
+      "shortDescription": "Google Ads and Meta Ads campaign build, testing, and optimisation.",
+      "billingModel": "monthly",
+      "billingLabel": "per month (management fee)",
+      "basePrice": 650,
+      "scopeLabel": "What is your planned monthly ad spend?",
+      "scopeHelp": "Ad spend is paid directly to ad platforms; this estimate covers studio management.",
+      "scopes": [
+        { "id": "ads-under-2k", "label": "Under £2,000 / month", "description": "Single channel, focused lead generation campaigns", "price": 0 },
+        { "id": "ads-2k-5k", "label": "£2,000 – £5,000 / month", "description": "Multi-campaign testing across search or paid social", "price": 350 },
+        { "id": "ads-5k-15k", "label": "£5,000 – £15,000 / month", "description": "Cross-channel funnel with remarketing and creative iteration", "price": 850 },
+        { "id": "ads-15k-plus", "label": "£15,000+ / month", "description": "High-velocity bidding, custom attribution, and weekly reviews", "price": 1550 }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "copywriting",
+      "label": "Conversion copywriting",
+      "description": "Messaging workshop and full page copy written for your audience",
+      "price": 650,
+      "appliesTo": ["brochure", "ecommerce"]
+    },
+    {
+      "id": "brand-refresh",
+      "label": "Visual brand refresh",
+      "description": "Updated colour palette, typography system, and UI components",
+      "price": 800,
+      "appliesTo": ["brochure", "ecommerce"]
+    },
+    {
+      "id": "multilingual",
+      "label": "Multi-language setup",
+      "description": "Structure and language switcher for 2+ locales",
+      "price": 550,
+      "appliesTo": ["brochure", "ecommerce"]
+    },
+    {
+      "id": "analytics",
+      "label": "Analytics & conversion tracking",
+      "description": "Event tracking, goal setup, and KPI dashboard configuration",
+      "price": 300,
+      "appliesTo": ["brochure", "ecommerce", "seo", "ads"]
+    },
+    {
+      "id": "cms-training",
+      "label": "Team handover & CMS training",
+      "description": "Recorded walkthroughs and live 60-minute editor session",
+      "price": 250,
+      "appliesTo": ["brochure", "ecommerce"]
+    },
+    {
+      "id": "landing-page",
+      "label": "Dedicated campaign landing page",
+      "description": "High-converting page tailored to search or ad traffic",
+      "price": 500,
+      "appliesTo": ["seo", "ads"]
+    },
+    {
+      "id": "ad-creatives",
+      "label": "Monthly ad creative pack",
+      "description": "6 static & motion variations sized for Meta and Display",
+      "price": 400,
+      "appliesTo": ["ads"]
+    },
+    {
+      "id": "content-articles",
+      "label": "2 SEO articles / month",
+      "description": "Researched, briefed, and optimised long-form blog posts",
+      "price": 450,
+      "appliesTo": ["seo"]
+    }
+  ],
+  "timelines": [
+    {
+      "id": "standard",
+      "label": "Standard timeline",
+      "description": "Normal studio scheduling (4–6 weeks for builds, 2 weeks for campaign kickoff)",
+      "multiplier": 1.0
+    },
+    {
+      "id": "fast-track",
+      "label": "Fast-track (+15%)",
+      "description": "Prioritised slot to launch roughly 30% sooner",
+      "multiplier": 1.15
+    },
+    {
+      "id": "rush",
+      "label": "Urgent / Rush (+30%)",
+      "description": "Dedicated sprint for tight launch deadlines",
+      "multiplier": 1.3
+    }
+  ]
+}

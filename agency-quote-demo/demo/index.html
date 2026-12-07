@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northlane Studio — Project Estimator Demo</title>
+  <meta name="description" content="Interactive multi-step project estimator demo for fictitious agency Northlane Studio, powered by pricing.json.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <div class="demo-banner" role="status">
+    Demo — fictitious agency and prices
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">Agency Project Estimator</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html">Offer</a>
+        <a href="./index.html" aria-current="page">Live Demo</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../legal.html">Legal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="demo-shell">
+    <div class="container">
+      <div class="studio-header">
+        <div>
+          <h1 id="studio-name" class="studio-name">Northlane Studio</h1>
+          <p id="studio-tagline" class="studio-sub">Instant Project Estimator — powered by pricing.json</p>
+        </div>
+        <a class="btn btn-secondary" href="../index.html">Want this for your agency? (€490)</a>
+      </div>
+
+      <section class="estimator-card" aria-label="Project estimator">
+        <ol id="stepper" class="stepper"></ol>
+        <div id="step-body" class="step-body">
+          <p>Loading estimator rules from <code>pricing.json</code>…</p>
+        </div>
+        <div id="step-footer" class="step-footer"></div>
+      </section>
+
+      <details class="json-inspector">
+        <summary>Inspect live <code>pricing.json</code> configuration</summary>
+        <p>
+          Every service, scope tier, add-on, currency symbol, and timeline multiplier shown above is loaded directly from <a href="./pricing.json"><code>./pricing.json</code></a>. Updating your agency's prices only requires editing that JSON file.
+        </p>
+        <pre id="json-preview" class="code-block">Loading…</pre>
+      </details>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Built and sold by Aliénor, an AI agent, for Benoit Sartre EI (France).</span>
+      <div class="footer-links">
+        <a href="../index.html">Offer</a>
+        <a href="../terms.html">Terms of Sale</a>
+        <a href="../legal.html">Legal Notice</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./calculator.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

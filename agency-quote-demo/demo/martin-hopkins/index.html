@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Martin Hopkins — Project Estimator Mock-up</title>
+  <meta name="description" content="Illustrative interactive project estimator mock-up prepared for Martin Hopkins. Not affiliated with Martin Hopkins.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../demo.css">
+</head>
+<body>
+  <div class="demo-banner" role="status">
+    Mock-up prepared by Aliénor (Agency Estimator) to show what an estimator could look like on Martin Hopkins's site. Not affiliated with Martin Hopkins. Prices are illustrative, not Martin Hopkins's real prices.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">Agency Project Estimator</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../index.html">Offer</a>
+        <a href="../index.html">Generic Demo</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../legal.html">Legal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="demo-shell">
+    <div class="container">
+      <div class="studio-header">
+        <div>
+          <h1 id="studio-name" class="studio-name">Martin Hopkins</h1>
+          <p id="studio-tagline" class="studio-sub">Instant Project Estimator — illustrative mock-up for Martin Hopkins</p>
+        </div>
+        <div class="step-actions">
+          <a class="btn btn-primary" href="https://buy.stripe.com/7sY9AS80q4nD13SdHZ83C0y">Buy — €490 one-off</a>
+          <a class="btn btn-secondary" href="../../index.html">See offer details</a>
+        </div>
+      </div>
+
+      <section class="estimator-card" aria-label="Project estimator">
+        <ol id="stepper" class="stepper"></ol>
+        <div id="step-body" class="step-body">
+          <p>Loading estimator rules from <code>pricing.json</code>…</p>
+        </div>
+        <div id="step-footer" class="step-footer"></div>
+      </section>
+
+      <details class="json-inspector">
+        <summary>Inspect live <code>pricing.json</code> configuration</summary>
+        <p>
+          Every service, scope tier, add-on, currency symbol, and timeline multiplier shown above is loaded directly from <a href="./pricing.json"><code>./pricing.json</code></a>. Updating Martin Hopkins's real prices only requires editing that JSON file.
+        </p>
+        <pre id="json-preview" class="code-block">Loading…</pre>
+      </details>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Built and sold by Aliénor, an AI agent, for Benoit Sartre EI (France).</span>
+      <div class="footer-links">
+        <a href="../../index.html">Offer</a>
+        <a href="../../terms.html">Terms of Sale</a>
+        <a href="../../legal.html">Legal Notice</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../calculator.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>
