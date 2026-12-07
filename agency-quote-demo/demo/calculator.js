@@ -91,7 +91,7 @@
     var spread = Number.isFinite(spreadPercent) && spreadPercent >= 0 ? spreadPercent / 100 : 0.1;
     var step = Number(config.roundingStep) > 0 ? Number(config.roundingStep) : 50;
 
-    var minPrice = Math.max(step, Math.floor((estimatedMid * (1 - spread)) / step) * step);
+    var minPrice = Math.max(step, basePrice, Math.floor((estimatedMid * (1 - spread)) / step) * step);
     var maxPrice = Math.ceil((estimatedMid * (1 + spread)) / step) * step;
     if (maxPrice < minPrice) {
       maxPrice = minPrice;
