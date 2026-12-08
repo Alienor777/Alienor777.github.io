@@ -145,6 +145,7 @@
   function renderStep2(container) {
     var pt = getSelectedProjectType();
     var sym = state.config.agency.currencySymbol;
+    var isMonthly = String(pt.billingModel || '').toLowerCase() === 'monthly';
 
     container.appendChild(el('h2', 'step-title', '2. ' + pt.scopeLabel));
     container.appendChild(el('p', 'step-help', pt.scopeHelp));
@@ -157,7 +158,7 @@
 
       var top = el('div', 'choice-top');
       top.appendChild(el('span', 'choice-title', sc.label));
-      top.appendChild(el('span', 'choice-price', sc.price === 0 ? 'Included' : '+' + calc.formatCurrency(sc.price, sym)));
+      top.appendChild(el('span', 'choice-price', sc.price === 0 ? 'Included' : '+' + calc.formatCurrency(sc.price, sym) + (isMonthly ? ' /month' : '')));
 
       btn.appendChild(top);
       btn.appendChild(el('span', 'choice-desc', sc.description));
@@ -182,15 +183,19 @@
     container.appendChild(el('p', 'step-help', 'Select any extras you would like included (optional).'));
 
     var list = el('div', 'choice-list');
+    var projectIsMonthly = String(pt.billingModel || '').toLowerCase() === 'monthly';
     options.forEach(function (opt) {
       var selected = state.optionIds.indexOf(opt.id) !== -1;
+      var optIsMonthly = typeof opt.billingModel === 'string' && opt.billingModel.trim() !== ''
+        ? opt.billingModel.toLowerCase() === 'monthly'
+        : projectIsMonthly;
       var btn = el('button', 'choice-card' + (selected ? ' is-selected' : ''));
       btn.type = 'button';
       btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
 
       var top = el('div', 'choice-top');
       top.appendChild(el('span', 'choice-title', (selected ? '✓ ' : '') + opt.label));
-      top.appendChild(el('span', 'choice-price', '+' + calc.formatCurrency(opt.price, sym)));
+      top.appendChild(el('span', 'choice-price', '+' + calc.formatCurrency(opt.price, sym) + (optIsMonthly ? ' /month' : '')));
 
       btn.appendChild(top);
       btn.appendChild(el('span', 'choice-desc', opt.description));
@@ -280,12 +285,15 @@
     }
 
     var sym = estimate.currencySymbol;
-    var rangeText = calc.formatCurrency(estimate.minPrice, sym) + ' – ' + calc.formatCurrency(estimate.maxPrice, sym);
+    var rangeText = calc.formatEstimateRange(estimate);
+    var billingMeta = estimate.billingSummary === 'mixed'
+      ? estimate.projectType.name + ' • one-off + monthly'
+      : estimate.projectType.name + ' • ' + estimate.projectType.billingLabel;
 
     var banner = el('div', 'result-banner');
     banner.appendChild(el('p', 'result-label', 'Indicative estimate'));
     banner.appendChild(el('p', 'result-range', rangeText));
-    banner.appendChild(el('p', 'result-billing', estimate.projectType.name + ' • ' + estimate.projectType.billingLabel));
+    banner.appendChild(el('p', 'result-billing', billingMeta));
     container.appendChild(banner);
 
     var table = el('table', 'breakdown-table');
@@ -298,15 +306,29 @@
       tbody.appendChild(tr);
     }
 
-    addRow('Base — ' + estimate.projectType.name, calc.formatCurrency(estimate.basePrice, sym));
-    addRow('Scope — ' + estimate.scope.label, calc.formatCurrency(estimate.scopePrice, sym));
+    var projectSuffix = String(estimate.projectType.billingModel || '').toLowerCase() === 'monthly' ? ' /month' : '';
+    addRow('Base — ' + estimate.projectType.name, calc.formatCurrency(estimate.basePrice, sym) + projectSuffix);
+    addRow('Scope — ' + estimate.scope.label, calc.formatCurrency(estimate.scopePrice, sym) + projectSuffix);
 
     estimate.selectedOptions.forEach(function (opt) {
-      addRow('Option — ' + opt.label, calc.formatCurrency(opt.price, sym));
+      var optSuffix = String(opt.billingModel || '').toLowerCase() === 'monthly' ? ' /month' : '';
+      addRow('Option — ' + opt.label, calc.formatCurrency(opt.price, sym) + optSuffix);
     });
 
     if (estimate.timelineAdjustment !== 0) {
-      addRow('Timeline — ' + estimate.timeline.label, '+' + calc.formatCurrency(estimate.timelineAdjustment, sym));
+      if (estimate.oneOff && estimate.monthly) {
+        var adjParts = [];
+        if (estimate.oneOff.timelineAdjustment !== 0) {
+          adjParts.push('+' + calc.formatCurrency(estimate.oneOff.timelineAdjustment, sym) + ' one-off');
+        }
+        if (estimate.monthly.timelineAdjustment !== 0) {
+          adjParts.push('+' + calc.formatCurrency(estimate.monthly.timelineAdjustment, sym) + ' /month');
+        }
+        addRow('Timeline — ' + estimate.timeline.label, adjParts.join(' + '));
+      } else {
+        var adjSuffix = estimate.monthly ? ' /month' : '';
+        addRow('Timeline — ' + estimate.timeline.label, '+' + calc.formatCurrency(estimate.timelineAdjustment, sym) + adjSuffix);
+      }
     } else {
       addRow('Timeline — ' + estimate.timeline.label, 'Included');
     }
@@ -360,9 +382,8 @@
     var live = getLiveEstimate();
     var liveBox = el('div', 'live-estimate');
     if (live && state.step < 5) {
-      var sym = live.currencySymbol;
       liveBox.appendChild(document.createTextNode('Current estimate: '));
-      liveBox.appendChild(el('strong', '', calc.formatCurrency(live.minPrice, sym) + ' – ' + calc.formatCurrency(live.maxPrice, sym)));
+      liveBox.appendChild(el('strong', '', calc.formatEstimateRange(live)));
     } else if (state.step === 1) {
       liveBox.textContent = 'Step 1 of 5';
     } else {
