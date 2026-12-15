@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Votre site internet professionnel pour 20 € par mois. Sans engagement.</title>
+  <meta name="description" content="Site internet professionnel d'une page pour artisans, commerces, restaurants et indépendants. 20 € par mois, nom de domaine et hébergement inclus, en ligne sous 72 h, sans engagement.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --success: #047857;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --max-w: 980px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.75rem 1rem;
+      z-index: 100;
+      font-weight: 600;
+    }
+    .skip-link:focus { left: 0.75rem; top: 0.75rem; border-radius: 6px; }
+
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible, .btn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* En-tête */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 0.5rem 0;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--text); }
+
+    /* Boutons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+    .btn-small {
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.25rem 0 2.75rem;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      max-width: 22ch;
+    }
+    .lead {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 60ch;
+      margin: 0 0 1.75rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+    .hero-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .hero-notes li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section {
+      padding: 3rem 0;
+    }
+    section.alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    .section-intro {
+      color: var(--muted);
+      margin: 0 0 1.75rem;
+      max-width: 62ch;
+    }
+
+    /* Grilles et cartes */
+    .grid {
+      display: grid;
+      gap: 1.15rem;
+    }
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .grid-4 {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+    section.alt .card {
+      background: var(--bg);
+      box-shadow: none;
+    }
+    .card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.08rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Liste inclusions */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.9rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .checklist li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .check-icon {
+      flex: 0 0 26px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+    .checklist strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: var(--text);
+    }
+    .checklist span {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Encart tarif & sans engagement */
+    .pricing-box {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+      align-items: center;
+    }
+    @media (min-width: 720px) {
+      .pricing-box {
+        grid-template-columns: 1.3fr 1fr;
+        padding: 2.25rem;
+      }
+    }
+    .price-amount {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .price-period {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .price-tax {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    /* Exemple */
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 720px) {
+      .demo-card {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+    .demo-preview {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #0f4c81 0%, #1d4ed8 55%, #38bdf8 100%);
+      color: #ffffff;
+      padding: 1.5rem;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .demo-preview-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .demo-preview strong {
+      font-size: 1.2rem;
+      display: block;
+      margin-top: 0.75rem;
+    }
+    .demo-preview small {
+      opacity: 0.92;
+      font-size: 0.9rem;
+    }
+
+    /* Étapes */
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      counter-reset: step;
+    }
+    .steps li {
+      counter-increment: step;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .steps li::before {
+      content: counter(step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .steps h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+    .steps p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    /* Pied de page */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">Vitrine Locale</a>
+      <nav aria-label="Navigation principale">
+        <a href="#pour-qui">Pour qui</a>
+        <a href="#inclus">Inclus</a>
+        <a href="#exemple">Exemple</a>
+        <a class="btn btn-primary btn-small" href="https://buy.stripe.com/8x25kC1C27zPfYM1Zh83C0A">Je veux mon site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Offre clé en main pour professionnels locaux</span>
+        <h1>Votre site internet professionnel pour 20 € par mois. Sans engagement.</h1>
+        <p class="lead">
+          Vous avez déjà une fiche Google, mais pas encore de site internet&nbsp;?
+          Offrez à vos clients une page claire, rapide sur mobile et professionnelle, mise en ligne sous 72&nbsp;h.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://buy.stripe.com/8x25kC1C27zPfYM1Zh83C0A">Je veux mon site</a>
+          <a class="btn btn-secondary" href="#exemple">Voir un exemple</a>
+        </div>
+        <ul class="hero-notes">
+          <li>Nom de domaine (.fr ou .com) inclus</li>
+          <li>Hébergement inclus</li>
+          <li>En ligne sous 72&nbsp;h</li>
+          <li>Résiliable à tout moment</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="pour-qui">
+      <div class="container">
+        <h2>Pour qui est faite cette offre&nbsp;?</h2>
+        <p class="section-intro">
+          Conçue pour les professionnels locaux qui ont une fiche Google mais pas de site internet, et qui veulent être trouvés et appelés facilement sans y passer des semaines.
+        </p>
+        <div class="grid grid-4">
+          <article class="card">
+            <h3>Artisans</h3>
+            <p>Plombiers, électriciens, menuisiers, couvreurs, peintres, serruriers…</p>
+          </article>
+          <article class="card">
+            <h3>Commerces</h3>
+            <p>Boulangeries, fleuristes, coiffeurs, garages, boutiques de proximité…</p>
+          </article>
+          <article class="card">
+            <h3>Restaurants</h3>
+            <p>Restaurants, bistrots, pizzerias, cafés, traiteurs, food-trucks…</p>
+          </article>
+          <article class="card">
+            <h3>Indépendants</h3>
+            <p>Praticiens, coachs, prestataires de services, consultants locaux…</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="inclus" class="alt">
+      <div class="container">
+        <h2>Ce qui est inclus pour 20 € par mois</h2>
+        <p class="section-intro">
+          Pas de frais cachés, pas d'options compliquées. Tout ce dont vous avez besoin pour exister sérieusement en ligne.
+        </p>
+        <ul class="checklist">
+          <li>
+            <span class="check-icon" aria-hidden="true">✓</span>
+            <div>
+              <strong>Création d'un site professionnel d'une page</strong>
+              <span>Présentation de votre activité, liste de services, horaires, photos, accès au plan et bouton «&nbsp;Appeler&nbsp;» direct sur mobile.</span>
+            </div>
+          </li>
+          <li>
+            <span class="check-icon" aria-hidden="true">✓</span>
+            <div>
+              <strong>Votre nom de domaine (.fr ou .com) inclus</strong>
+              <span>Réservé et configuré pour vous (par exemple <em>votre-activite.fr</em>).</span>
+            </div>
+          </li>
+          <li>
+            <span class="check-icon" aria-hidden="true">✓</span>
+            <div>
+              <strong>Hébergement inclus</strong>
+              <span>Site rapide sur téléphone et disponible 24&nbsp;h/24.</span>
+            </div>
+          </li>
+          <li>
+            <span class="check-icon" aria-hidden="true">✓</span>
+            <div>
+              <strong>Mise en ligne sous 72&nbsp;h</strong>
+              <span>Dès réception de vos informations (horaires, services et 3 à 5 photos).</span>
+            </div>
+          </li>
+          <li>
+            <span class="check-icon" aria-hidden="true">✓</span>
+            <div>
+              <strong>Petites modifications incluses (2 par mois)</strong>
+              <span>Changement d'horaires, congés, nouveau service ou mise à jour de texte sur simple e-mail.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="comment">
+      <div class="container">
+        <h2>Comment ça se passe&nbsp;?</h2>
+        <ol class="steps">
+          <li>
+            <h3>Vous commandez en ligne</h3>
+            <p>Abonnement simple à 20&nbsp;€ par mois, sans engagement et sans frais de création.</p>
+          </li>
+          <li>
+            <h3>Vous envoyez vos informations</h3>
+            <p>Vous répondez à l'e-mail de confirmation avec votre nom d'entreprise, vos horaires, vos services et 3 à 5 photos.</p>
+          </li>
+          <li>
+            <h3>Votre site est en ligne sous 72&nbsp;h</h3>
+            <p>Nous créons votre site, configurons votre nom de domaine et vous envoyons votre lien prêt à partager sur votre fiche Google.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="tarif" class="alt">
+      <div class="container">
+        <div class="pricing-box">
+          <div>
+            <h2>Sans engagement, en toute simplicité</h2>
+            <p class="section-intro" style="margin-bottom: 0.75rem;">
+              Vous restez libre : résiliable à tout moment par simple e-mail, sans préavis ni frais.
+              En cas de résiliation, votre site reste en ligne jusqu'à la fin du mois payé.
+            </p>
+            <p style="margin: 0; color: var(--muted); font-size: 0.94rem;">
+              Besoin de récupérer votre nom de domaine plus tard&nbsp;? Il peut vous être transféré sur simple demande (voir les <a href="cgv.html">CGV</a>).
+            </p>
+          </div>
+          <div>
+            <div class="price-amount">20 € <span class="price-period">/ mois</span></div>
+            <div class="price-tax">TTC — TVA non applicable, art. 293 B du CGI</div>
+            <div style="margin-top: 1.25rem;">
+              <a class="btn btn-primary" style="width: 100%;" href="https://buy.stripe.com/8x25kC1C27zPfYM1Zh83C0A">Je veux mon site</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="exemple">
+      <div class="container">
+        <h2>Exemple de site réalisé avec cette offre</h2>
+        <p class="section-intro">
+          Découvrez à quoi ressemble un site d'une page pensé pour les clients sur mobile : clair, lisible et orienté vers l'appel téléphonique.
+        </p>
+        <div class="demo-card">
+          <div>
+            <h3 style="margin-top: 0;">Plomberie Exemple — site de démonstration</h3>
+            <p style="color: var(--muted); margin-bottom: 1.25rem;">
+              Un modèle complet pour une entreprise fictive : présentation, bouton «&nbsp;Appeler&nbsp;» toujours accessible, services, horaires, zone d'intervention, galerie photos, exemples d'avis et lien vers le plan.
+            </p>
+            <a class="btn btn-secondary" href="../vitrine-demo/">Voir le site de démonstration</a>
+          </div>
+          <div class="demo-preview" aria-hidden="true">
+            <span class="demo-preview-tag">Démonstration</span>
+            <div>
+              <strong>Plomberie Exemple</strong>
+              <small>Dépannage &amp; rénovation · Bouton Appeler direct</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Éditeur : <strong>Benoit Sartre EI</strong></div>
+      <div class="footer-links">
+        <a href="cgv.html">Conditions générales de vente (CGV)</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
