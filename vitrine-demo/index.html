@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plomberie Exemple – site de démonstration</title>
+  <meta name="description" content="Plomberie Exemple – site de démonstration : plomberie, chauffage et dépannage à Saint-Exemple-sur-Loire.">
+
+  <!-- =====================================================================
+       DONNÉES DU SITE CLIENT (modifiez uniquement ce bloc JSON)
+       Pour un vrai client : passez "estDemonstration" à false et remplacez
+       les valeurs ci-dessous. Voir README.md pour le guide en 15 minutes.
+       ===================================================================== -->
+  <script id="site-data" type="application/json">
+  {
+    "estDemonstration": true,
+    "bandeauDemo": "Site de démonstration — entreprise fictive. Modèle réutilisable pour artisan ou commerce local.",
+    "lienRetourOffre": "../vitrine-locale/",
+    "couleurAccent": "#0f5c8c",
+    "couleurAccentFoncee": "#0b4366",
+    "entreprise": {
+      "nom": "Plomberie Exemple",
+      "sousTitre": "Plomberie Exemple – site de démonstration",
+      "metier": "Plomberie, chauffage & dépannage",
+      "ville": "Saint-Exemple-sur-Loire (00000)",
+      "accroche": "Dépannage rapide, entretien de chauffe-eau et rénovation de salle de bain pour les particuliers et commerces locaux.",
+      "telephoneAffichage": "01 23 45 67 89",
+      "telephoneHref": "0123456789",
+      "disponibilite": "Intervention rapide du lundi au samedi · Devis clair avant travaux",
+      "adresse": "12 rue des Artisans, 00000 Saint-Exemple-sur-Loire (adresse fictive)",
+      "planUrl": "https://www.openstreetmap.org/",
+      "planLibelle": "Ouvrir l'itinéraire sur la carte (OpenStreetMap)"
+    },
+    "services": [
+      {
+        "titre": "Dépannage fuite d'eau",
+        "description": "Recherche de fuite, réparation de canalisation, robinetterie, chasse d'eau et remplacement de joints."
+      },
+      {
+        "titre": "Chauffe-eau et ballon d'eau chaude",
+        "description": "Installation, détartrage et remplacement de chauffe-eau électrique ou thermodynamique."
+      },
+      {
+        "titre": "Débouchage de canalisations",
+        "description": "Débouchage d'évier, lavabo, douche, baignoire et évacuations domestiques sans produits agressifs."
+      },
+      {
+        "titre": "Rénovation de salle de bain",
+        "description": "Pose de douche à l'italienne, meuble vasque, WC suspendu et mise aux normes des alimentations."
+      },
+      {
+        "titre": "Chauffage et radiateurs",
+        "description": "Purge, remplacement de robinets thermostatiques, désembouage et entretien courant."
+      }
+    ],
+    "horaires": [
+      { "jour": "Lundi", "heures": "08 h 00 – 19 h 00" },
+      { "jour": "Mardi", "heures": "08 h 00 – 19 h 00" },
+      { "jour": "Mercredi", "heures": "08 h 00 – 19 h 00" },
+      { "jour": "Jeudi", "heures": "08 h 00 – 19 h 00" },
+      { "jour": "Vendredi", "heures": "08 h 00 – 19 h 00" },
+      { "jour": "Samedi", "heures": "09 h 00 – 17 h 00 (urgences)" },
+      { "jour": "Dimanche", "heures": "Fermé" }
+    ],
+    "zone": {
+      "resume": "Intervention à Saint-Exemple-sur-Loire et dans un rayon de 25 km autour de l'atelier.",
+      "communes": [
+        "Saint-Exemple-sur-Loire",
+        "Bourg-Modèle",
+        "Val-Fictif",
+        "Pont-Démo",
+        "Les Coteaux-Clairs",
+        "Villeneuve-Exemple"
+      ]
+    },
+    "photos": [
+      {
+        "src": "",
+        "alt": "Emplacement photo 1 : rénovation de salle de bain (visuel de démonstration)",
+        "etiquette": "Photo 1 (exemple)",
+        "legende": "Rénovation complète d'une salle d'eau avec douche à l'italienne",
+        "degrade": "linear-gradient(135deg, #0f5c8c 0%, #38bdf8 100%)"
+      },
+      {
+        "src": "",
+        "alt": "Emplacement photo 2 : installation de chauffe-eau (visuel de démonstration)",
+        "etiquette": "Photo 2 (exemple)",
+        "legende": "Installation propre d'un ballon d'eau chaude basse consommation",
+        "degrade": "linear-gradient(135deg, #1e3a5f 0%, #0d9488 100%)"
+      },
+      {
+        "src": "",
+        "alt": "Emplacement photo 3 : dépannage et robinetterie (visuel de démonstration)",
+        "etiquette": "Photo 3 (exemple)",
+        "legende": "Remplacement de robinetterie et contrôle d'étanchéité",
+        "degrade": "linear-gradient(135deg, #334155 0%, #0284c7 100%)"
+      }
+    ],
+    "avisSectionNote": "Avis fictifs présentés à titre d'exemple de mise en forme.",
+    "avis": [
+      {
+        "auteur": "Client Exemple A.",
+        "note": 5,
+        "mention": "Exemple d'avis",
+        "texte": "Intervention rapide pour une fuite sous l'évier. Travail soigné et tarif annoncé à l'avance."
+      },
+      {
+        "auteur": "Client Exemple B.",
+        "note": 5,
+        "mention": "Exemple d'avis",
+        "texte": "Remplacement de notre chauffe-eau dans la journée, chantier laissé très propre. Je recommande."
+      },
+      {
+        "auteur": "Client Exemple C.",
+        "note": 5,
+        "mention": "Exemple d'avis",
+        "texte": "Ponctuel, clair dans ses explications et disponible facilement par téléphone."
+      }
+    ],
+    "piedDePage": "Plomberie Exemple – site de démonstration (entreprise, numéro et avis fictifs)."
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f5c8c;
+      --accent-dark: #0b4366;
+      --accent-soft: #e0f2fe;
+      --warn-bg: #fef3c7;
+      --warn-text: #78350f;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --max-w: 960px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      padding-bottom: 76px;
+    }
+    @media (min-width: 720px) {
+      body { padding-bottom: 0; }
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.75rem 1rem;
+      z-index: 100;
+      font-weight: 600;
+    }
+    .skip-link:focus { left: 0.75rem; top: 0.75rem; border-radius: 6px; }
+
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-dark); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Bandeau de démonstration */
+    .demo-banner {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-bottom: 1px solid #fcd34d;
+      font-size: 0.9rem;
+      padding: 0.6rem 0;
+    }
+    .demo-banner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+    }
+    .demo-banner a {
+      color: var(--warn-text);
+      font-weight: 700;
+    }
+    .hidden { display: none !important; }
+
+    /* En-tête */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding: 0.9rem 0;
+    }
+    .identity strong {
+      display: block;
+      font-size: 1.15rem;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .identity span {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--text); }
+
+    /* Boutons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.02rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .btn-call {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-call:hover {
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-outline:hover {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.75rem 0 2.5rem;
+    }
+    .hero-kicker {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.8rem, 4.5vw, 2.55rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 60ch;
+      margin: 0 0 1.5rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .hero-meta {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 2.75rem 0; }
+    section.alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      line-height: 1.25;
+    }
+    .section-note {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+    }
+
+    /* Services */
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .grid-services {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    section.alt .card {
+      background: var(--bg);
+      box-shadow: none;
+    }
+    .card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.06rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Photos (3 emplacements) */
+    .grid-photos {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .photo-card {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .photo-visual {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      color: #ffffff;
+      text-align: center;
+      position: relative;
+    }
+    .photo-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-placeholder-tag {
+      background: rgba(15, 23, 42, 0.35);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .photo-placeholder-hint {
+      font-size: 0.85rem;
+      opacity: 0.92;
+      max-width: 24ch;
+    }
+    .photo-card figcaption {
+      padding: 0.85rem 1rem;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* Horaires + Zone */
+    .two-col {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 720px) {
+      .two-col { grid-template-columns: 1fr 1fr; }
+    }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .hours-table th, .hours-table td {
+      padding: 0.65rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    .hours-table tr:last-child th, .hours-table tr:last-child td {
+      border-bottom: none;
+    }
+    .hours-table th { font-weight: 600; width: 42%; }
+    .hours-table td { color: var(--muted); }
+
+    .town-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .town-list li {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Avis (exemples) */
+    .grid-reviews {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .stars {
+      color: #b45309;
+      letter-spacing: 1px;
+      font-size: 1rem;
+    }
+    .example-pill {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+    .review-author {
+      margin-top: 0.75rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* Accès / Plan */
+    .access-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Pied de page */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Barre d'appel fixe sur mobile */
+    .mobile-call-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      z-index: 30;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
+    }
+    .mobile-call-bar .btn { width: 100%; }
+    @media (min-width: 720px) {
+      .mobile-call-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <div id="demo-banner" class="demo-banner" role="note">
+    <div class="container demo-banner-inner">
+      <span id="demo-banner-text">Site de démonstration — entreprise fictive. Modèle réutilisable pour artisan ou commerce local.</span>
+      <a id="demo-back-link" href="../vitrine-locale/">← Retour à l'offre à 20 € / mois</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container header-bar">
+      <div class="identity">
+        <strong id="header-nom">Plomberie Exemple</strong>
+        <span id="header-meta">Plomberie, chauffage &amp; dépannage · Saint-Exemple-sur-Loire (00000)</span>
+      </div>
+      <nav aria-label="Navigation de la page">
+        <a href="#services">Services</a>
+        <a href="#photos">Photos</a>
+        <a href="#horaires">Horaires</a>
+        <a href="#avis">Avis</a>
+        <a href="#acces">Accès</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero">
+      <div class="container">
+        <span id="hero-metier-ville" class="hero-kicker">Plomberie, chauffage &amp; dépannage · Saint-Exemple-sur-Loire (00000)</span>
+        <h1 id="hero-titre">Plomberie Exemple – site de démonstration</h1>
+        <p id="hero-accroche" class="hero-sub">
+          Dépannage rapide, entretien de chauffe-eau et rénovation de salle de bain pour les particuliers et commerces locaux.
+        </p>
+        <div class="hero-actions">
+          <a id="hero-call-btn" class="btn btn-call" href="tel:0123456789">Appeler le 01 23 45 67 89</a>
+          <a class="btn btn-outline" href="#services">Voir les services</a>
+        </div>
+        <p id="hero-dispo" class="hero-meta">Intervention rapide du lundi au samedi · Devis clair avant travaux</p>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2>Nos services</h2>
+        <p class="section-note">Prestations réalisées avec soin et devis transparent avant intervention.</p>
+        <div id="services-list" class="grid grid-services">
+          <article class="card">
+            <h3>Dépannage fuite d'eau</h3>
+            <p>Recherche de fuite, réparation de canalisation, robinetterie, chasse d'eau et remplacement de joints.</p>
+          </article>
+          <article class="card">
+            <h3>Chauffe-eau et ballon d'eau chaude</h3>
+            <p>Installation, détartrage et remplacement de chauffe-eau électrique ou thermodynamique.</p>
+          </article>
+          <article class="card">
+            <h3>Débouchage de canalisations</h3>
+            <p>Débouchage d'évier, lavabo, douche, baignoire et évacuations domestiques sans produits agressifs.</p>
+          </article>
+          <article class="card">
+            <h3>Rénovation de salle de bain</h3>
+            <p>Pose de douche à l'italienne, meuble vasque, WC suspendu et mise aux normes des alimentations.</p>
+          </article>
+          <article class="card">
+            <h3>Chauffage et radiateurs</h3>
+            <p>Purge, remplacement de robinets thermostatiques, désembouage et entretien courant.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="photos" class="alt">
+      <div class="container">
+        <h2>En images</h2>
+        <p class="section-note">Emplacements prévus pour 3 photos de vos réalisations, de votre atelier ou de votre commerce.</p>
+        <div id="photos-grid" class="grid grid-photos">
+          <figure class="photo-card">
+            <div class="photo-visual" style="background: linear-gradient(135deg, #0f5c8c 0%, #38bdf8 100%);">
+              <span class="photo-placeholder-tag">Photo 1 (exemple)</span>
+              <span class="photo-placeholder-hint">Emplacement image client (format 4:3)</span>
+            </div>
+            <figcaption>Rénovation complète d'une salle d'eau avec douche à l'italienne</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <div class="photo-visual" style="background: linear-gradient(135deg, #1e3a5f 0%, #0d9488 100%);">
+              <span class="photo-placeholder-tag">Photo 2 (exemple)</span>
+              <span class="photo-placeholder-hint">Emplacement image client (format 4:3)</span>
+            </div>
+            <figcaption>Installation propre d'un ballon d'eau chaude basse consommation</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <div class="photo-visual" style="background: linear-gradient(135deg, #334155 0%, #0284c7 100%);">
+              <span class="photo-placeholder-tag">Photo 3 (exemple)</span>
+              <span class="photo-placeholder-hint">Emplacement image client (format 4:3)</span>
+            </div>
+            <figcaption>Remplacement de robinetterie et contrôle d'étanchéité</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container two-col">
+        <div>
+          <h2>Horaires d'ouverture</h2>
+          <p class="section-note">Appelez directement pour prendre rendez-vous ou signaler une urgence.</p>
+          <table class="hours-table">
+            <tbody id="hours-body">
+              <tr><th scope="row">Lundi</th><td>08 h 00 – 19 h 00</td></tr>
+              <tr><th scope="row">Mardi</th><td>08 h 00 – 19 h 00</td></tr>
+              <tr><th scope="row">Mercredi</th><td>08 h 00 – 19 h 00</td></tr>
+              <tr><th scope="row">Jeudi</th><td>08 h 00 – 19 h 00</td></tr>
+              <tr><th scope="row">Vendredi</th><td>08 h 00 – 19 h 00</td></tr>
+              <tr><th scope="row">Samedi</th><td>09 h 00 – 17 h 00 (urgences)</td></tr>
+              <tr><th scope="row">Dimanche</th><td>Fermé</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h2>Zone d'intervention</h2>
+          <p id="zone-resume" class="section-note">
+            Intervention à Saint-Exemple-sur-Loire et dans un rayon de 25 km autour de l'atelier.
+          </p>
+          <div class="card">
+            <h3>Communes desservies</h3>
+            <ul id="zone-communes" class="town-list">
+              <li>Saint-Exemple-sur-Loire</li>
+              <li>Bourg-Modèle</li>
+              <li>Val-Fictif</li>
+              <li>Pont-Démo</li>
+              <li>Les Coteaux-Clairs</li>
+              <li>Villeneuve-Exemple</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis" class="alt">
+      <div class="container">
+        <h2>Avis clients (exemples)</h2>
+        <p id="avis-note" class="section-note">Avis fictifs présentés à titre d'exemple de mise en forme.</p>
+        <div id="reviews-list" class="grid grid-reviews">
+          <article class="card">
+            <div class="review-header">
+              <span class="stars" aria-label="Note 5 sur 5">★★★★★</span>
+              <span class="example-pill">Exemple d'avis</span>
+            </div>
+            <p>«&nbsp;Intervention rapide pour une fuite sous l'évier. Travail soigné et tarif annoncé à l'avance.&nbsp;»</p>
+            <div class="review-author">Client Exemple A.</div>
+          </article>
+          <article class="card">
+            <div class="review-header">
+              <span class="stars" aria-label="Note 5 sur 5">★★★★★</span>
+              <span class="example-pill">Exemple d'avis</span>
+            </div>
+            <p>«&nbsp;Remplacement de notre chauffe-eau dans la journée, chantier laissé très propre. Je recommande.&nbsp;»</p>
+            <div class="review-author">Client Exemple B.</div>
+          </article>
+          <article class="card">
+            <div class="review-header">
+              <span class="stars" aria-label="Note 5 sur 5">★★★★★</span>
+              <span class="example-pill">Exemple d'avis</span>
+            </div>
+            <p>«&nbsp;Ponctuel, clair dans ses explications et disponible facilement par téléphone.&nbsp;»</p>
+            <div class="review-author">Client Exemple C.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="acces">
+      <div class="container">
+        <h2>Nous trouver &amp; nous appeler</h2>
+        <div class="access-box">
+          <div>
+            <strong id="acces-nom">Plomberie Exemple</strong>
+            <p id="acces-adresse" style="margin: 0.25rem 0 0.5rem; color: var(--muted);">
+              12 rue des Artisans, 00000 Saint-Exemple-sur-Loire (adresse fictive)
+            </p>
+            <a id="acces-plan" href="https://www.openstreetmap.org/" rel="noopener noreferrer" target="_blank">
+              Ouvrir l'itinéraire sur la carte (OpenStreetMap)
+            </a>
+          </div>
+          <div>
+            <a id="acces-call-btn" class="btn btn-call" href="tel:0123456789">Appeler le 01 23 45 67 89</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p id="footer-text" style="margin: 0;">
+        Plomberie Exemple – site de démonstration (entreprise, numéro et avis fictifs).
+      </p>
+    </div>
+  </footer>
+
+  <div class="mobile-call-bar">
+    <a id="mobile-call-btn" class="btn btn-call" href="tel:0123456789">Appeler · 01 23 45 67 89</a>
+  </div>
+
+  <script>
+    (function () {
+      var raw = document.getElementById("site-data");
+      if (!raw) return;
+      var d;
+      try { d = JSON.parse(raw.textContent); } catch (e) { return; }
+
+      if (d.couleurAccent) document.documentElement.style.setProperty("--accent", d.couleurAccent);
+      if (d.couleurAccentFoncee) document.documentElement.style.setProperty("--accent-dark", d.couleurAccentFoncee);
+
+      var banner = document.getElementById("demo-banner");
+      if (banner) {
+        if (!d.estDemonstration) {
+          banner.classList.add("hidden");
+        } else {
+          var bt = document.getElementById("demo-banner-text");
+          var bl = document.getElementById("demo-back-link");
+          if (bt && d.bandeauDemo) bt.textContent = d.bandeauDemo;
+          if (bl && d.lienRetourOffre) bl.href = d.lienRetourOffre;
+          if (bl && !d.lienRetourOffre) bl.classList.add("hidden");
+        }
+      }
+
+      var e = d.entreprise || {};
+      var titrePage = e.sousTitre || (e.nom ? e.nom + (e.metier ? " — " + e.metier : "") : document.title);
+      document.title = titrePage;
+
+      function setText(id, val) {
+        var el = document.getElementById(id);
+        if (el && typeof val === "string") el.textContent = val;
+      }
+
+      setText("header-nom", e.nom);
+      setText("header-meta", [e.metier, e.ville].filter(Boolean).join(" · "));
+      setText("hero-metier-ville", [e.metier, e.ville].filter(Boolean).join(" · "));
+      setText("hero-titre", e.sousTitre || e.nom);
+      setText("hero-accroche", e.accroche);
+      setText("hero-dispo", e.disponibilite);
+      setText("acces-nom", e.nom);
+      setText("acces-adresse", e.adresse);
+      setText("footer-text", d.piedDePage);
+
+      var telHref = "tel:" + (e.telephoneHref || "").replace(/\s+/g, "");
+      var telLabel = "Appeler le " + (e.telephoneAffichage || "");
+      ["hero-call-btn", "acces-call-btn"].forEach(function (id) {
+        var a = document.getElementById(id);
+        if (a && e.telephoneHref) { a.href = telHref; a.textContent = telLabel; }
+      });
+      var mBtn = document.getElementById("mobile-call-btn");
+      if (mBtn && e.telephoneHref) {
+        mBtn.href = telHref;
+        mBtn.textContent = "Appeler · " + (e.telephoneAffichage || "");
+      }
+
+      var plan = document.getElementById("acces-plan");
+      if (plan && e.planUrl) {
+        plan.href = e.planUrl;
+        if (e.planLibelle) plan.textContent = e.planLibelle;
+      }
+
+      var servicesEl = document.getElementById("services-list");
+      if (servicesEl && Array.isArray(d.services)) {
+        servicesEl.textContent = "";
+        d.services.forEach(function (s) {
+          var art = document.createElement("article");
+          art.className = "card";
+          var h3 = document.createElement("h3");
+          h3.textContent = s.titre || "";
+          var p = document.createElement("p");
+          p.textContent = s.description || "";
+          art.appendChild(h3);
+          art.appendChild(p);
+          servicesEl.appendChild(art);
+        });
+      }
+
+      var photosEl = document.getElementById("photos-grid");
+      if (photosEl && Array.isArray(d.photos)) {
+        photosEl.textContent = "";
+        d.photos.forEach(function (ph) {
+          var fig = document.createElement("figure");
+          fig.className = "photo-card";
+          var vis = document.createElement("div");
+          vis.className = "photo-visual";
+          if (ph.src) {
+            vis.style.padding = "0";
+            var img = document.createElement("img");
+            img.src = ph.src;
+            img.alt = ph.alt || ph.legende || "";
+            img.loading = "lazy";
+            vis.appendChild(img);
+          } else {
+            vis.style.background = ph.degrade || "linear-gradient(135deg, #0f5c8c, #38bdf8)";
+            var tag = document.createElement("span");
+            tag.className = "photo-placeholder-tag";
+            tag.textContent = ph.etiquette || "Photo";
+            var hint = document.createElement("span");
+            hint.className = "photo-placeholder-hint";
+            hint.textContent = "Emplacement image client (format 4:3)";
+            vis.appendChild(tag);
+            vis.appendChild(hint);
+          }
+          var cap = document.createElement("figcaption");
+          cap.textContent = ph.legende || "";
+          fig.appendChild(vis);
+          fig.appendChild(cap);
+          photosEl.appendChild(fig);
+        });
+      }
+
+      var hoursEl = document.getElementById("hours-body");
+      if (hoursEl && Array.isArray(d.horaires)) {
+        hoursEl.textContent = "";
+        d.horaires.forEach(function (h) {
+          var tr = document.createElement("tr");
+          var th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = h.jour || "";
+          var td = document.createElement("td");
+          td.textContent = h.heures || "";
+          tr.appendChild(th);
+          tr.appendChild(td);
+          hoursEl.appendChild(tr);
+        });
+      }
+
+      if (d.zone) {
+        setText("zone-resume", d.zone.resume);
+        var townsEl = document.getElementById("zone-communes");
+        if (townsEl && Array.isArray(d.zone.communes)) {
+          townsEl.textContent = "";
+          d.zone.communes.forEach(function (c) {
+            var li = document.createElement("li");
+            li.textContent = c;
+            townsEl.appendChild(li);
+          });
+        }
+      }
+
+      setText("avis-note", d.avisSectionNote);
+      var revEl = document.getElementById("reviews-list");
+      if (revEl && Array.isArray(d.avis)) {
+        revEl.textContent = "";
+        d.avis.forEach(function (av) {
+          var art = document.createElement("article");
+          art.className = "card";
+          var hdr = document.createElement("div");
+          hdr.className = "review-header";
+          var n = Math.max(1, Math.min(5, Number(av.note) || 5));
+          var stars = document.createElement("span");
+          stars.className = "stars";
+          stars.setAttribute("aria-label", "Note " + n + " sur 5");
+          stars.textContent = "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+          hdr.appendChild(stars);
+          if (av.mention) {
+            var pill = document.createElement("span");
+            pill.className = "example-pill";
+            pill.textContent = av.mention;
+            hdr.appendChild(pill);
+          }
+          var p = document.createElement("p");
+          p.textContent = "« " + (av.texte || "") + " »";
+          var aut = document.createElement("div");
+          aut.className = "review-author";
+          aut.textContent = av.auteur || "";
+          art.appendChild(hdr);
+          art.appendChild(p);
+          art.appendChild(aut);
+          revEl.appendChild(art);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
